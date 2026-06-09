@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>배우 이서인 | Official Portfolio</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons for Beautiful Accents -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Playfair Display (Elegant Serif) & Pretendard -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" />
+    
+    <style>
+        body {
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+        }
+        .serif-title {
+            font-family: 'Playfair Display', 'Pretendard', serif;
+        }
+        /* Custom scrollbar matching calm cinematic gray theme */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #09090b; /* Zinc-950 */
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #71717a; /* Zinc-500 (Calm Silver-Gray) */
+            border-radius: 3px;
+        }
+        .transition-theme {
+            transition: background-color 0.5s ease, color 0.5s ease, border-color 0.5s ease, box-shadow 0.5s ease;
+        }
+        /* Shimmer effect for premium card highlight */
+        @keyframes shimmer {
+            100% { transform: translateX(100%); }
+        }
+        .shimmer::after {
+            position: absolute;
+            top: 0; right: 0; bottom: 0; left: 0;
+            transform: translateX(-100%);
+            background-image: linear-gradient(
+                90deg,
+                rgba(255, 255, 255, 0) 0%,
+                rgba(255, 255, 255, 0.03) 20%,
+                rgba(255, 255, 255, 0.07) 60%,
+                rgba(255, 255, 255, 0) 100%
+            );
+            animation: shimmer 4s infinite;
+            content: '';
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f4f4f5', /* Zinc-50 */
+                            100: '#e4e4e7', /* Zinc-100 */
+                            500: '#a1a1aa', /* Zinc-400 (Chic Calm Gray) */
+                            600: '#71717a', /* Zinc-500 */
+                            700: '#52525b', /* Zinc-600 */
+                            950: '#09090b'  /* Zinc-950 (Charcoal Black) */
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-zinc-950 text-zinc-100 transition-theme min-h-screen flex flex-col overflow-x-hidden select-none">
+
+    <!-- Navigation Bar -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-zinc-950/80 backdrop-blur-md border-b border-zinc-900 transition-theme">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-zinc-600 to-zinc-400 flex items-center justify-center text-zinc-950 font-bold text-lg shadow-lg shadow-white/5">
+                        SI
+                    </div>
+                    <span class="font-bold text-xl tracking-wider serif-title bg-gradient-to-r from-white via-zinc-200 to-zinc-400 bg-clip-text text-transparent">LEE SEO IN</span>
+                </div>
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-10">
+                    <a href="#about" class="text-sm font-medium tracking-widest text-zinc-400 hover:text-white transition-colors uppercase">PROLOGUE</a>
+                    <a href="#inspiration" class="text-sm font-medium tracking-widest text-zinc-400 hover:text-white transition-colors uppercase">INSPIRATION</a>
+                    <a href="#spectrum" class="text-sm font-medium tracking-widest text-zinc-400 hover:text-white transition-colors uppercase">SPECTRUM</a>
+                    <a href="#gallery" class="text-sm font-medium tracking-widest text-zinc-400 hover:text-white transition-colors uppercase">SLATES</a>
+                    <a href="#casting-simulator" class="text-sm font-medium tracking-widest text-zinc-400 hover:text-white transition-colors uppercase">AUDITION BOARD</a>
+                    <a href="#contact" class="text-sm font-medium tracking-widest text-zinc-400 hover:text-white transition-colors uppercase">CASTING REQUEST</a>
+                </div>
+                <!-- Menu / Accent Buttons -->
+                <div class="flex items-center gap-4">
+                    <span class="hidden lg:inline-flex items-center gap-1.5 py-1 px-3 rounded-full text-xs font-bold bg-zinc-800 text-zinc-300 border border-zinc-700">
+                        <span class="w-2 h-2 rounded-full bg-zinc-400 animate-pulse"></span>
+                        CASTING OPEN
+                    </span>
+                    <!-- Mobile Menu Button -->
+                    <button id="mobileMenuBtn" class="md:hidden p-2 rounded-lg hover:bg-zinc-900 transition-colors">
+                        <i class="fa-solid fa-bars text-xl text-zinc-400"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobileMenu" class="hidden md:hidden border-b border-zinc-900 bg-zinc-950 transition-theme px-6 pt-4 pb-6 space-y-3">
+            <a href="#about" class="block py-2 text-base font-semibold tracking-wide hover:text-white transition-colors">PROLOGUE (소개)</a>
+            <a href="#inspiration" class="block py-2 text-base font-semibold tracking-wide hover:text-white transition-colors">INSPIRATION (동기)</a>
+            <a href="#spectrum" class="block py-2 text-base font-semibold tracking-wide hover:text-white transition-colors">SPECTRUM (연기 스펙트럼)</a>
+            <a href="#gallery" class="block py-2 text-base font-semibold tracking-wide hover:text-white transition-colors">SLATES (무드 갤러리)</a>
+            <a href="#casting-simulator" class="block py-2 text-base font-semibold tracking-wide hover:text-white transition-colors">AUDITION BOARD (체험 오디션)</a>
+            <a href="#contact" class="block py-2 text-base font-semibold tracking-wide hover:text-white transition-colors">CASTING REQUEST (제안)</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section with Film Grain & Moving Spotlight Atmosphere -->
+    <header class="relative pt-40 pb-24 md:pt-52 md:pb-40 overflow-hidden flex items-center bg-gradient-to-b from-zinc-950 via-zinc-900 to-zinc-950">
+        <!-- Interactive Particle Canvas -->
+        <canvas id="particleCanvas" class="absolute inset-0 pointer-events-none z-0 opacity-30"></canvas>
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_120%,rgba(255,255,255,0.03),transparent_50%)]"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+                <!-- Intro Text -->
+                <div class="lg:col-span-7 space-y-8 text-center lg:text-left">
+                    <span class="inline-flex items-center gap-2 py-1.5 px-4 rounded-full text-xs font-bold bg-zinc-800 text-zinc-300 border border-zinc-700 tracking-widest uppercase">
+                        <i class="fa-solid fa-clapperboard animate-bounce"></i> 23-Year-Old Rising Actress
+                    </span>
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight">
+                        배우 <span class="text-white serif-title relative">이서인<span class="absolute -bottom-2 left-0 w-full h-1 bg-gradient-to-r from-zinc-400 to-transparent"></span></span> 입니다. <br>
+                        <span class="block mt-4 text-2xl sm:text-3xl lg:text-4xl font-light text-zinc-400">
+                            어떤 색이든 깊이 있게 스며드는 <br class="sm:hidden">
+                            <span id="typingEffect" class="text-zinc-300 font-semibold"></span><span class="animate-pulse text-zinc-300">|</span>
+                        </span>
+                    </h1>
+                    <p class="text-base sm:text-lg text-zinc-400 max-w-xl mx-auto lg:mx-0 leading-relaxed font-light">
+                        "백지(白紙)는 아무것도 그려져 있지 않기에, 온 세상의 모든 감정과 인생을 제한 없이 품어낼 수 있습니다." <br class="hidden sm:inline">
+                        시선을 사로잡는 차분한 강렬함과 마음을 흔드는 섬세한 호흡으로, 대표님들의 시나리오 속 인물을 완벽하게 살아 숨 쉬게 만들 준비가 되어 있습니다.
+                    </p>
+                    <div class="flex flex-wrap justify-center lg:justify-start gap-4 pt-4">
+                        <a href="#contact" class="px-8 py-4 rounded-full bg-gradient-to-r from-zinc-100 to-zinc-300 hover:from-white hover:to-zinc-200 text-zinc-950 font-bold shadow-lg shadow-white/5 transition-all transform hover:-translate-y-1 tracking-wider">
+                            캐스팅 제안하기 <i class="fa-solid fa-envelope ml-2"></i>
+                        </a>
+                        <a href="#casting-simulator" class="px-8 py-4 rounded-full bg-zinc-900 border border-zinc-800 hover:bg-zinc-800 text-white font-semibold transition-all transform hover:-translate-y-1 tracking-wider">
+                            오디션 스크립트 실행 <i class="fa-solid fa-play ml-2 text-zinc-400"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Premium Actor Profile Portfolio Card -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="relative group w-80 h-[440px] sm:w-[360px] sm:h-[480px] rounded-3xl bg-zinc-900/60 p-1.5 border border-zinc-800 shadow-2xl transition-all duration-700 hover:scale-[1.02] overflow-hidden shimmer">
+                        <div class="absolute -inset-1 rounded-3xl bg-gradient-to-r from-zinc-600 to-zinc-400 opacity-20 blur-md group-hover:opacity-40 transition duration-700"></div>
+                        <div class="relative h-full w-full rounded-[20px] bg-zinc-950 overflow-hidden p-6 flex flex-col justify-between">
+                            <!-- Header Info -->
+                            <div class="flex justify-between items-start">
+                                <div class="space-y-1">
+                                    <h3 class="font-bold text-3xl tracking-widest serif-title text-white">SEO IN</h3>
+                                    <p class="text-xs text-zinc-400 font-semibold tracking-widest">ACTRESS (Age 23)</p>
+                                </div>
+                                <span class="px-3 py-1 rounded-full text-[10px] font-bold bg-zinc-800 text-zinc-300 border border-zinc-700">NEW FACE</span>
+                            </div>
+                            
+                            <!-- Artistic Visual Representation using SVG -->
+                            <div class="my-auto flex flex-col items-center">
+                                <div class="relative group/avatar">
+                                    <div class="w-36 h-36 rounded-full bg-gradient-to-tr from-zinc-600 to-zinc-400 flex items-center justify-center text-white shadow-2xl transition-transform duration-500 group-hover/avatar:scale-105">
+                                        <!-- Sophisticated representation: Elegant theatrical tragedy/comedy mask representation -->
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="w-16 h-16 text-zinc-950" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M15.182 15.182a4.5 4.5 0 01-6.364 0M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                        </svg>
+                                    </div>
+                                    <div class="absolute -bottom-2 -right-2 bg-zinc-900 p-2.5 rounded-full shadow-xl border border-zinc-800">
+                                        <span class="text-xl" title="Romantic Mood">🎭</span>
+                                    </div>
+                                </div>
+                                <span class="mt-4 text-xs tracking-wider text-zinc-500 font-mono">ID CODE: LSI-2003-23</span>
+                            </div>
+
+                            <!-- Spec List -->
+                            <div class="space-y-2.5 border-t border-zinc-900 pt-5 text-xs text-zinc-400">
+                                <div class="flex justify-between">
+                                    <span class="text-zinc-500 uppercase tracking-widest font-semibold">GENDER / AGE</span>
+                                    <span class="font-medium text-white">Female / 23 (2003)</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-zinc-500 uppercase tracking-widest font-semibold">HEIGHT / WEIGHT</span>
+                                    <span class="font-medium text-white">166cm / 47kg</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-zinc-500 uppercase tracking-widest font-semibold">SPECIAL SKILLS</span>
+                                    <span class="font-medium text-white">Modern Dance, Dialects, Vocal Expression</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Inspiration Story Section -->
+    <section id="inspiration" class="py-24 bg-zinc-950 transition-theme relative border-t border-zinc-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto space-y-4 mb-20">
+                <h2 class="text-sm font-bold tracking-widest text-zinc-400 uppercase">THE SPARK OF PASSION</h2>
+                <h3 class="text-3xl font-extrabold sm:text-4xl text-white serif-title">연기의 시작과 롤모델 고윤정</h3>
+                <div class="w-16 h-1 bg-gradient-to-r from-zinc-400 to-transparent mx-auto rounded-full"></div>
+                <p class="text-zinc-400 font-light">
+                    마음의 깊은 파동을 부른 한 명의 배우, 그리고 뒤이어 일어난 연기에 대한 끝없는 갈망.
+                </p>
+            </div>
+
+            <!-- Story Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center max-w-5xl mx-auto">
+                <!-- Visual Left Frame -->
+                <div class="relative p-6 rounded-3xl bg-zinc-900/40 border border-zinc-800 overflow-hidden group">
+                    <div class="absolute inset-0 bg-gradient-to-br from-zinc-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700"></div>
+                    <div class="h-64 sm:h-80 rounded-2xl bg-gradient-to-tr from-zinc-950 to-zinc-900 border border-zinc-800 flex flex-col justify-center items-center text-center p-8 space-y-4 relative overflow-hidden">
+                        <span class="text-5xl text-zinc-400 opacity-80">✨</span>
+                        <h4 class="text-xl font-bold text-white tracking-wide">"대체할 수 없는 독보적인 아우라"</h4>
+                        <p class="text-sm text-zinc-400 font-light leading-relaxed max-w-md">
+                            스크린 너머 눈빛 하나로 작품의 공기를 바꾸고, 가만히 응시하는 것만으로 캐릭터의 서사를 완성하는 선배 배우 <strong class="text-white">고윤정</strong>님의 연기는 어린 저에게 거대한 우주이자 충격이었습니다.
+                        </p>
+                        <div class="absolute -right-10 -bottom-10 text-9xl text-zinc-800/10 font-bold select-none">ACT</div>
+                    </div>
+                </div>
+
+                <!-- Text Right Frame -->
+                <div class="space-y-6">
+                    <div class="p-2 rounded-lg bg-zinc-800 text-zinc-300 inline-block text-xs font-bold tracking-widest border border-zinc-700">MY JOURNEY</div>
+                    <h3 class="text-2xl font-bold text-white tracking-wide">"바라만 보던 동경에서, 직접 증명하는 주체로"</h3>
+                    <p class="text-zinc-300 leading-relaxed font-light text-sm">
+                        선배님을 동경하며 가슴속 깊은 떨림을 느끼던 20대 초반의 평범한 이서인은 이제 그 동경을 불꽃 삼아 매일 스스로의 한계를 시험하고 있습니다. 
+                        단순히 외모를 닮고 싶어 하는 것을 넘어, <strong>작품에 녹아들어 관객의 시선을 몰입시키는 그 독창적인 몰입력과 섬세한 감정 표현력</strong>을 저만의 독창적인 연기 색깔로 창조하려 합니다.
+                    </p>
+                    <div class="border-l-4 border-zinc-500 pl-4 py-2 bg-zinc-900/40 rounded-r-xl">
+                        <p class="text-xs text-zinc-400 italic">
+                            "고윤정 선배님이 던져주신 불씨가 제 안에서 거대한 용광로가 되었습니다. 이제는 제가 관객과 감독님들에게 그 따뜻하고도 강렬한 온기를 전할 차례입니다."
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Acting Spectrum Section -->
+    <section id="spectrum" class="py-24 bg-zinc-900/50 border-t border-b border-zinc-900 transition-theme">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto space-y-4 mb-16">
+                <h2 class="text-sm font-bold tracking-widest text-zinc-400 uppercase">INFINITE SPECTRUM</h2>
+                <h3 class="text-3xl font-extrabold sm:text-4xl text-white serif-title">무한한 연기 색채 (Genre spectrum)</h3>
+                <div class="w-16 h-1 bg-gradient-to-r from-zinc-400 to-transparent mx-auto rounded-full"></div>
+                <p class="text-zinc-400 font-light">
+                    장르에 국한되지 않고 주어지는 어떤 인물이든 저만의 디테일로 해석해 나갑니다.
+                </p>
+            </div>
+
+            <!-- Custom Category Selector Buttons -->
+            <div class="flex justify-center flex-wrap gap-3 mb-12">
+                <button onclick="switchGenre('romance')" class="genre-btn px-6 py-3 rounded-full font-bold text-xs tracking-wider transition-all bg-white text-zinc-950 shadow-md shadow-white/5" data-target="romance">
+                    🖤 ROMANCE & MELO
+                </button>
+                <button onclick="switchGenre('villain')" class="genre-btn px-6 py-3 rounded-full font-bold text-xs tracking-wider transition-all bg-zinc-950 border border-zinc-800 text-zinc-400 hover:bg-zinc-900" data-target="villain">
+                    🌪️ INTENSE VILLAIN
+                </button>
+                <button onclick="switchGenre('indie')" class="genre-btn px-6 py-3 rounded-full font-bold text-xs tracking-wider transition-all bg-zinc-950 border border-zinc-800 text-zinc-400 hover:bg-zinc-900" data-target="indie">
+                    🎬 YOUTH & DAILY
+                </button>
+            </div>
+
+            <!-- Spectrum Display Grid -->
+            <div class="max-w-4xl mx-auto">
+                <!-- Genre 1: Romance (Default active) -->
+                <div id="romance-genre" class="genre-content space-y-6">
+                    <div class="bg-zinc-950 p-8 rounded-3xl border border-zinc-800 grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                        <div class="space-y-4">
+                            <span class="text-xs font-bold text-zinc-400 tracking-wider">멜로 / 로맨틱 코미디</span>
+                            <h4 class="text-2xl font-bold text-white">"찰나의 눈빛으로 전하는 설렘과 애틋함"</h4>
+                            <p class="text-sm text-zinc-400 leading-relaxed font-light">
+                                첫사랑의 풋풋함부터 사랑의 끝자락에 선 지독한 아픔까지, 관객의 마음속 연애 세포와 공감대를 자극하는 투명하고 매력적인 마스크와 정밀한 감정선 조절을 구현합니다.
+                            </p>
+                            <div class="flex flex-wrap gap-2 pt-2">
+                                <span class="px-2.5 py-1 rounded bg-zinc-900 text-[10px] text-zinc-300 font-semibold border border-zinc-800">눈물연기 최적화</span>
+                                <span class="px-2.5 py-1 rounded bg-zinc-900 text-[10px] text-zinc-300 font-semibold border border-zinc-800">로맨틱 딕션</span>
+                                <span class="px-2.5 py-1 rounded bg-zinc-900 text-[10px] text-zinc-300 font-semibold border border-zinc-800">설렘 비주얼</span>
+                            </div>
+                        </div>
+                        <div class="bg-zinc-900/50 p-6 rounded-2xl border border-zinc-800">
+                            <span class="text-[10px] font-bold text-zinc-500 block mb-2">REPRESENTATIVE LINE (대표 독백)</span>
+                            <p class="text-sm italic text-zinc-200 font-light leading-relaxed">
+                                "난 늘 궁금했어. 사람들은 왜 멀어지는 걸 뻔히 알면서도 시작하려고 안간힘을 쓰는지. 근데 네가 날 보며 웃는 그 찰나의 순간에 깨달았어. 그냥 이 사람이다 싶으면, 내일 세상이 끝나도 오늘 직진하게 되는 거구나 하고..."
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Genre 2: Villain (Hidden) -->
+                <div id="villain-genre" class="genre-content space-y-6 hidden">
+                    <div class="bg-zinc-950 p-8 rounded-3xl border border-zinc-800 grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                        <div class="space-y-4">
+                            <span class="text-xs font-bold text-zinc-400 tracking-wider">스릴러 / 악역 / 느와르</span>
+                            <h4 class="text-2xl font-bold text-white">"맑은 얼굴 뒤에 숨겨진 차가운 살기"</h4>
+                            <p class="text-sm text-zinc-400 leading-relaxed font-light">
+                                순수해 보이는 비주얼은 가장 훌륭한 무기입니다. 눈웃음을 단숨에 지우고 뿜어내는 정밀한 광기, 비틀어진 열망을 지닌 소시오패스적 악역을 통해 관객들에게 소름 돋는 카타르시스를 연출합니다.
+                            </p>
+                            <div class="flex flex-wrap gap-2 pt-2">
+                                <span class="px-2.5 py-1 rounded bg-zinc-900 text-[10px] text-zinc-300 font-semibold border border-zinc-800">서늘한 눈빛 반전</span>
+                                <span class="px-2.5 py-1 rounded bg-zinc-900 text-[10px] text-zinc-300 font-semibold border border-zinc-800">사이코패스 무드</span>
+                                <span class="px-2.5 py-1 rounded bg-zinc-900 text-[10px] text-zinc-300 font-semibold border border-zinc-800">완벽한 완급 조절</span>
+                            </div>
+                        </div>
+                        <div class="bg-zinc-900/50 p-6 rounded-2xl border border-zinc-800">
+                            <span class="text-[10px] font-bold text-zinc-500 block mb-2">REPRESENTATIVE LINE (대표 독백)</span>
+                            <p class="text-sm italic text-zinc-200 font-light leading-relaxed">
+                                "사람들은 착각하더라고요. 선을 지키면 안전할 거라는 착각. 근데 그 기준을 내가 정하면 얘기가 달라지잖아? 왜 억울해해? 네가 약해서 일어난 일인데... 안 그래?"
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Genre 3: Youth & Daily (Hidden) -->
+                <div id="indie-genre" class="genre-content space-y-6 hidden">
+                    <div class="bg-zinc-950 p-8 rounded-3xl border border-zinc-800 grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                        <div class="space-y-4">
+                            <span class="text-xs font-bold text-zinc-400 tracking-wider">독립영화 / 청춘 성장물</span>
+                            <h4 class="text-2xl font-bold text-white">"현실 어딘가 살아 숨 쉬는 지극히 솔직한 청춘"</h4>
+                            <p class="text-sm text-zinc-400 leading-relaxed font-light">
+                                조미료를 완전히 뺀, 내추럴하고 담백한 현실 연기입니다. 취업 준비생의 쓸쓸함, 고달픈 방황을 하는 청년의 모습을 통해 날것 그대로의 울림을 전해드립니다.
+                            </p>
+                            <div class="flex flex-wrap gap-2 pt-2">
+                                <span class="px-2.5 py-1 rounded bg-zinc-900 text-[10px] text-zinc-300 font-semibold border border-zinc-800">다큐멘터리식 내추럴함</span>
+                                <span class="px-2.5 py-1 rounded bg-zinc-900 text-[10px] text-zinc-300 font-semibold border border-zinc-800">생활 연기 달인</span>
+                                <span class="px-2.5 py-1 rounded bg-zinc-900 text-[10px] text-zinc-300 font-semibold border border-zinc-800">진정성 있는 호흡</span>
+                            </div>
+                        </div>
+                        <div class="bg-zinc-900/50 p-6 rounded-2xl border border-zinc-800">
+                            <span class="text-[10px] font-bold text-zinc-500 block mb-2">REPRESENTATIVE LINE (대표 독백)</span>
+                            <p class="text-sm italic text-zinc-200 font-light leading-relaxed">
+                                "지하철 탈 때마다 생각해. 여기 있는 사람들 전부 어디론가 급하게 가고 있잖아. 근데 다들 진짜 자기가 가고 싶어서 가는 걸까? 나만 그냥 흘러가는 것처럼 붕 떠 있는 기분 들어서, 좀 외로워."
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section (Mood & Focus Slates) -->
+    <section id="gallery" class="py-24 bg-zinc-950 transition-theme">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto space-y-4 mb-16">
+                <h2 class="text-sm font-bold tracking-widest text-zinc-400 uppercase">MOOD SLATES</h2>
+                <h3 class="text-3xl font-extrabold sm:text-4xl text-white serif-title">컨셉 무드 갤러리</h3>
+                <div class="w-16 h-1 bg-gradient-to-r from-zinc-400 to-transparent mx-auto rounded-full"></div>
+                <p class="text-zinc-400 font-light">
+                    캐릭터 컨셉에 맞추어 시시각각 표정이 변하는 이서인의 무한 변주 포트폴리오 슬레이트입니다.
+                </p>
+            </div>
+
+            <!-- Interactive Filters -->
+            <div class="flex justify-center flex-wrap gap-2 mb-10">
+                <button onclick="filterGallery('all')" class="gallery-filter-btn px-5 py-2 rounded-full text-xs font-bold tracking-wider transition-all bg-white text-zinc-950" data-filter="all">ALL</button>
+                <button onclick="filterGallery('innocent')" class="gallery-filter-btn px-5 py-2 rounded-full text-xs font-bold tracking-wider transition-all bg-zinc-900 border border-zinc-800 hover:bg-zinc-800 text-zinc-400" data-filter="innocent">INNOCENT (순수)</button>
+                <button onclick="filterGallery('cold')" class="gallery-filter-btn px-5 py-2 rounded-full text-xs font-bold tracking-wider transition-all bg-zinc-900 border border-zinc-800 hover:bg-zinc-800 text-zinc-400" data-filter="cold">COLD (시크/서늘함)</button>
+                <button onclick="filterGallery('provocative')" class="gallery-filter-btn px-5 py-2 rounded-full text-xs font-bold tracking-wider transition-all bg-zinc-900 border border-zinc-800 hover:bg-zinc-800 text-zinc-400" data-filter="provocative">DRAMATIC (악역/반전)</button>
+            </div>
+
+            <!-- Slate Cards Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Slate 1 -->
+                <div class="gallery-card bg-zinc-900 border border-zinc-800 rounded-3xl overflow-hidden hover:shadow-2xl transition-all flex flex-col justify-between" data-category="innocent">
+                    <div>
+                        <div class="h-56 bg-gradient-to-tr from-zinc-500/10 to-zinc-800/10 p-8 flex flex-col justify-between relative group overflow-hidden">
+                            <div class="absolute inset-0 bg-zinc-950/40 group-hover:opacity-20 transition-opacity"></div>
+                            <span class="self-end px-3 py-1 rounded-full text-[10px] font-bold bg-white/10 text-zinc-300 backdrop-blur-sm tracking-widest uppercase">SLATE 01 - MELO</span>
+                            <div class="text-zinc-400 text-5xl"><i class="fa-solid fa-heart"></i></div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold mb-2 text-white">"새벽이슬 같은 투명함"</h3>
+                            <p class="text-zinc-400 text-xs leading-relaxed font-light">
+                                메이크업을 거의 걷어내어 햇살 아래 빛나는 23세 본연의 청량한 순수함과 섬세한 슬픔을 간직한 마스크. 로맨스 드라마 및 청춘 성장 영화 주역으로 이상적인 매칭입니다.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6 pt-3 border-t border-zinc-900/80 flex justify-between items-center">
+                        <span class="text-[10px] font-bold text-zinc-400 tracking-wider">#순수 #로맨스 #청초</span>
+                        <button onclick="openModal('melo-modal')" class="text-xs font-semibold text-zinc-300 hover:text-white hover:underline flex items-center gap-1">모놀로그 읽기 <i class="fa-solid fa-arrow-right text-zinc-500"></i></button>
+                    </div>
+                </div>
+
+                <!-- Slate 2 -->
+                <div class="gallery-card bg-zinc-900 border border-zinc-800 rounded-3xl overflow-hidden hover:shadow-2xl transition-all flex flex-col justify-between" data-category="cold">
+                    <div>
+                        <div class="h-56 bg-gradient-to-tr from-zinc-400/10 to-zinc-900/10 p-8 flex flex-col justify-between relative group overflow-hidden">
+                            <div class="absolute inset-0 bg-zinc-950/40 group-hover:opacity-20 transition-opacity"></div>
+                            <span class="self-end px-3 py-1 rounded-full text-[10px] font-bold bg-white/10 text-zinc-300 backdrop-blur-sm tracking-widest uppercase">SLATE 02 - URBAN</span>
+                            <div class="text-zinc-400 text-5xl"><i class="fa-solid fa-wind"></i></div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold mb-2 text-white">"차갑고 지적인 도시의 공기"</h3>
+                            <p class="text-zinc-400 text-xs leading-relaxed font-light">
+                                대도시의 오만함과 냉정한 지성을 담은 선배 고윤정 특유의 시크하고 정밀한 모던 아우라를 계승한 컨셉입니다. 빈틈없고 차가운 엘리트, 혹은 사연을 간직한 캐릭터를 살아 움직이게 합니다.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6 pt-3 border-t border-zinc-900/80 flex justify-between items-center">
+                        <span class="text-[10px] font-bold text-zinc-400 tracking-wider">#시크 #지성 #엘리트</span>
+                        <button onclick="openModal('urban-modal')" class="text-xs font-semibold text-zinc-300 hover:text-white hover:underline flex items-center gap-1">모놀로그 읽기 <i class="fa-solid fa-arrow-right text-zinc-500"></i></button>
+                    </div>
+                </div>
+
+                <!-- Slate 3 -->
+                <div class="gallery-card bg-zinc-900 border border-zinc-800 rounded-3xl overflow-hidden hover:shadow-2xl transition-all flex flex-col justify-between" data-category="provocative">
+                    <div>
+                        <div class="h-56 bg-gradient-to-tr from-zinc-600/15 to-zinc-950/10 p-8 flex flex-col justify-between relative group overflow-hidden">
+                            <div class="absolute inset-0 bg-zinc-950/40 group-hover:opacity-20 transition-opacity"></div>
+                            <span class="self-end px-3 py-1 rounded-full text-[10px] font-bold bg-white/10 text-zinc-300 backdrop-blur-sm tracking-widest uppercase">SLATE 03 - THRILLER</span>
+                            <div class="text-zinc-400 text-5xl"><i class="fa-solid fa-mask"></i></div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold mb-2 text-white">"서늘함 뒤의 소름 돋는 열망"</h3>
+                            <p class="text-zinc-400 text-xs leading-relaxed font-light">
+                                웃고 있는 눈과 차갑게 고정된 입꼬리. 소시오패스적 범죄극의 미스터리 악역, 사극 속 치밀한 모략을 짜는 복수귀 등 가장 입체적인 극적 긴장감을 안겨주는 극강의 연기 스펙트럼.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6 pt-3 border-t border-zinc-900/80 flex justify-between items-center">
+                        <span class="text-[10px] font-bold text-zinc-400 tracking-wider">#스릴러 #악역 #복수</span>
+                        <button onclick="openModal('thriller-modal')" class="text-xs font-semibold text-zinc-300 hover:text-white hover:underline flex items-center gap-1">모놀로그 읽기 <i class="fa-solid fa-arrow-right text-zinc-500"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Casting Director Simulator Section (The Core Interactive Component) -->
+    <section id="casting-simulator" class="py-24 bg-zinc-900/40 border-t border-b border-zinc-900 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto space-y-4 mb-16">
+                <h2 class="text-sm font-bold tracking-widest text-zinc-400 uppercase">DIRECTOR'S AUDITION SLATE</h2>
+                <h3 class="text-3xl font-extrabold sm:text-4xl text-white serif-title">실시간 배역 캐스팅 시뮬레이터</h3>
+                <div class="w-16 h-1 bg-gradient-to-r from-zinc-400 to-transparent mx-auto rounded-full"></div>
+                <p class="text-zinc-400 font-light">
+                    원하는 장르 혹은 프로필 키워드 버튼을 누르거나 직접 하단에 쉘 명령을 타이핑하여 이서인 배우의 전담 연기 시나리오를 점검해 보세요.
+                </p>
+            </div>
+
+            <!-- Audition Emulator Terminal Structure -->
+            <div class="max-w-4xl mx-auto bg-zinc-950 border border-zinc-800 rounded-3xl shadow-2xl overflow-hidden font-mono text-sm leading-relaxed relative">
+                <!-- Interactive Ambient Spotlight Color Ring -->
+                <div id="ambientSpotlight" class="absolute inset-x-0 top-0 h-1 bg-zinc-500 transition-all duration-500"></div>
+
+                <!-- Window Console Controls -->
+                <div class="bg-zinc-900 px-6 py-4 flex items-center justify-between border-b border-zinc-800">
+                    <div class="flex space-x-2">
+                        <span class="w-3.5 h-3.5 rounded-full bg-zinc-700 inline-block"></span>
+                        <span class="w-3.5 h-3.5 rounded-full bg-zinc-600 inline-block"></span>
+                        <span class="w-3.5 h-3.5 rounded-full bg-zinc-500 inline-block"></span>
+                    </div>
+                    <span class="text-xs text-zinc-400 font-mono tracking-widest uppercase">guest@casting-director: ~/audition-slate</span>
+                    <span class="text-zinc-300"><i class="fa-solid fa-video"></i> REC</span>
+                </div>
+
+                <!-- Internal Shell Content Container -->
+                <div id="terminalBody" class="p-8 h-96 overflow-y-auto space-y-4 text-zinc-300">
+                    <div class="text-zinc-500">// 캐스팅 디렉터님 환영합니다. 아래 버튼을 클릭하여 빠른 오디션 시나리오를 가동하거나 명령어를 타이핑해 보세요.</div>
+                    <div class="flex gap-2">
+                        <span class="text-zinc-400 font-bold">LSI_AUDITION %</span>
+                        <span class="text-white">init_audition</span>
+                    </div>
+                    <div class="text-zinc-400">
+                        이서인 오디션 시스템이 활성화되었습니다.<br>
+                        사용 가능한 장르 시나리오 목록:<br>
+                        - <strong class="text-zinc-300">romance</strong> : 로맨스 장르 독백 및 조명 연출<br>
+                        - <strong class="text-zinc-300">villain</strong> : 사이코패스/소시오패스 악역 장르 시나리오<br>
+                        - <strong class="text-zinc-300">spec</strong> : 상세 프로필 지표(신체, 전공, 학업) 출력<br>
+                        - <strong class="text-zinc-300">clear</strong> : 콘솔 화면 로그 청소하기
+                    </div>
+                </div>
+
+                <!-- Fast Navigation Interactive Slate Buttons -->
+                <div class="px-8 py-3 bg-zinc-900/60 border-t border-b border-zinc-900/80 flex flex-wrap gap-2.5 items-center">
+                    <span class="text-xs text-zinc-500 font-bold mr-2">FAST DIAL:</span>
+                    <button onclick="executeTerminalCommand('romance')" class="px-3 py-1.5 rounded bg-zinc-900 hover:bg-zinc-800 text-zinc-300 border border-zinc-700 text-xs font-semibold tracking-wider transition-colors">멜로 로맨스</button>
+                    <button onclick="executeTerminalCommand('villain')" class="px-3 py-1.5 rounded bg-zinc-900 hover:bg-zinc-800 text-zinc-300 border border-zinc-700 text-xs font-semibold tracking-wider transition-colors">살기어린 악역</button>
+                    <button onclick="executeTerminalCommand('spec')" class="px-3 py-1.5 rounded bg-zinc-900 hover:bg-zinc-800 text-zinc-300 border border-zinc-700 text-xs font-semibold tracking-wider transition-colors">신체 스펙</button>
+                    <button onclick="executeTerminalCommand('clear')" class="px-3 py-1.5 rounded bg-zinc-900 hover:bg-zinc-800 text-zinc-400 border border-zinc-800 text-xs font-semibold tracking-wider transition-colors">초기화</button>
+                </div>
+
+                <!-- Shell Input Row -->
+                <div class="px-8 py-5 flex items-center gap-3 bg-zinc-950/90">
+                    <span class="text-zinc-400 font-bold shrink-0">LSI_AUDITION %</span>
+                    <input type="text" id="terminalInput" class="bg-transparent text-white border-none outline-none focus:ring-0 w-full caret-zinc-400 font-mono text-sm" placeholder="여기에 명령어를 직접 타이핑 후 Enter를 누르실 수도 있습니다..." autocomplete="off">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Casting Inquiries Section -->
+    <section id="contact" class="py-24 bg-zinc-950 transition-theme relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto space-y-4 mb-20">
+                <h2 class="text-sm font-bold tracking-widest text-zinc-400 uppercase">CASTING BOARD FOR AGENCY</h2>
+                <h3 class="text-3xl font-extrabold sm:text-4xl text-white serif-title">오디션 제안 및 캐스팅 미팅 신청</h3>
+                <div class="w-16 h-1 bg-gradient-to-r from-zinc-400 to-transparent mx-auto rounded-full"></div>
+                <p class="text-zinc-400 font-light">
+                    모든 제작사, 감독님, 회사 관계자 및 대표님들의 소중한 제안을 애타게 기다립니다.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 max-w-5xl mx-auto">
+                <!-- Info Left Side Card -->
+                <div class="lg:col-span-5 space-y-8">
+                    <div class="bg-zinc-900 p-8 rounded-3xl border border-zinc-800 space-y-6">
+                        <h3 class="text-xl font-bold text-white tracking-wide">배우 이서인과 연결망</h3>
+                        <p class="text-zinc-400 text-sm leading-relaxed font-light">
+                            시나리오 전달, 미팅 제안, 독립영화 및 공중파 오디션 기회 등 어떤 형태의 노크든 진심을 다해 환영합니다. 양식을 접수해주시면 지체 없이 회신드리겠습니다.
+                        </p>
+                        <div class="space-y-4">
+                            <div class="flex items-center gap-4">
+                                <div class="w-11 h-11 rounded-2xl bg-zinc-800 text-zinc-300 flex items-center justify-center border border-zinc-700">
+                                    <i class="fa-solid fa-envelope"></i>
+                                </div>
+                                <div>
+                                    <p class="text-[10px] text-zinc-500 uppercase tracking-widest font-semibold">DIRECT EMAIL</p>
+                                    <a href="mailto:seoin_actor@domain.com" class="text-sm font-semibold text-white hover:text-zinc-400 transition-colors">seoin_actor@domain.com</a>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <div class="w-11 h-11 rounded-2xl bg-zinc-800 text-zinc-300 flex items-center justify-center border border-zinc-700">
+                                    <i class="fa-solid fa-phone"></i>
+                                </div>
+                                <div>
+                                    <p class="text-[10px] text-zinc-500 uppercase tracking-widest font-semibold">CONTACT PHONE</p>
+                                    <span class="text-sm font-semibold text-white">+82 (0)10-5803-0103</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive Message Submission Form -->
+                <div class="lg:col-span-7">
+                    <form id="contactForm" onsubmit="handleCastingSubmit(event)" class="bg-zinc-900 p-8 rounded-3xl border border-zinc-800 space-y-6">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <div>
+                                <label for="formName" class="block text-[10px] font-bold uppercase tracking-widest text-zinc-500 mb-2">제작사 / 기획사 / 대표님 성함</label>
+                                <input type="text" id="formName" required class="w-full px-4 py-3.5 rounded-xl bg-zinc-950 border border-zinc-800 focus:border-zinc-500 focus:ring-1 focus:ring-zinc-500 outline-none text-sm text-white transition-all font-light" placeholder="예: 스튜디오 서인 / 홍길동 대표">
+                            </div>
+                            <div>
+                                <label for="formEmail" class="block text-[10px] font-bold uppercase tracking-widest text-zinc-500 mb-2">연락 담당자 이메일</label>
+                                <input type="email" id="formEmail" required class="w-full px-4 py-3.5 rounded-xl bg-zinc-950 border border-zinc-800 focus:border-zinc-500 focus:ring-1 focus:ring-zinc-500 outline-none text-sm text-white transition-all font-light" placeholder="casting@studio.com">
+                            </div>
+                        </div>
+                        <div>
+                            <label for="formSubject" class="block text-[10px] font-bold uppercase tracking-widest text-zinc-500 mb-2">시나리오 배역 / 프로젝트 명칭</label>
+                            <input type="text" id="formSubject" required class="w-full px-4 py-3.5 rounded-xl bg-zinc-950 border border-zinc-800 focus:border-zinc-500 focus:ring-1 focus:ring-zinc-500 outline-none text-sm text-white transition-all font-light" placeholder="예: OTT 드라마 [겨울의 아우라] 서브여주역 오디션 제안">
+                        </div>
+                        <div>
+                            <label for="formMessage" class="block text-[10px] font-bold uppercase tracking-widest text-zinc-500 mb-2">상세 미팅 요청 및 요건 기입</label>
+                            <textarea id="formMessage" rows="5" required class="w-full px-4 py-3.5 rounded-xl bg-zinc-950 border border-zinc-800 focus:border-zinc-500 focus:ring-1 focus:ring-zinc-500 outline-none text-sm text-white transition-all resize-none font-light" placeholder="오디션 일정, 대본 공유, 혹은 기획사 소속 미팅 관련 구체적인 요청사항을 편안하게 적어주세요..."></textarea>
+                        </div>
+                        <button type="submit" class="w-full py-4 rounded-xl bg-gradient-to-r from-zinc-200 to-zinc-400 hover:from-white hover:to-zinc-300 text-zinc-950 font-extrabold shadow-lg shadow-white/5 transition-all transform active:scale-[0.98] tracking-widest">
+                            제안 송신하기 (SEND CASTING CALL)
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal overlays for Monologues -->
+    <!-- Melo Modal -->
+    <div id="melo-modal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-zinc-950/80 backdrop-blur-md p-4">
+        <div class="bg-zinc-900 rounded-3xl max-w-xl w-full p-8 border border-zinc-800 relative shadow-2xl animate-in fade-in zoom-in-95 duration-200">
+            <button onclick="closeModal('melo-modal')" class="absolute top-5 right-5 text-zinc-500 hover:text-white text-2xl transition-colors"><i class="fa-solid fa-xmark"></i></button>
+            <span class="inline-block px-3 py-1 rounded bg-zinc-800 text-zinc-300 text-[10px] font-bold tracking-widest mb-4 border border-zinc-700">ROMANTIC MELODRAMA MONOLOGUE</span>
+            <h3 class="text-2xl font-bold mb-3 text-white serif-title">[바람이 잦아드는 시간] - 이서인 독백</h3>
+            <p class="text-sm text-zinc-300 leading-relaxed mb-6 font-light">
+                (애써 눈물을 참으며 상대를 정면으로 응시한다) <br><br>
+                "그냥... 고맙다고 한 번만 안아주면 끝날 줄 알았어요. 근데 왜 그 흔하고 쉬운 포옹 한 번에 내 하루가 무너져요? 가라고 해놓고, 잡을 용기도 없으면서 왜 그렇게 흔들리는 눈으로 나를 바보처럼 지켜보는데요? 나 이제 안 돌아서요. 그러니까 한 번만 제대로 나 똑바로 보고 내뱉어봐요. 사랑 안 한다고."
+            </p>
+            <div class="flex justify-end gap-2">
+                <button onclick="closeModal('melo-modal')" class="px-5 py-2.5 bg-zinc-950 hover:bg-zinc-800 border border-zinc-800 rounded-xl text-xs font-bold transition-colors">닫기</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Urban Modal -->
+    <div id="urban-modal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-zinc-950/80 backdrop-blur-md p-4">
+        <div class="bg-zinc-900 rounded-3xl max-w-xl w-full p-8 border border-zinc-800 relative shadow-2xl animate-in fade-in zoom-in-95 duration-200">
+            <button onclick="closeModal('urban-modal')" class="absolute top-5 right-5 text-zinc-500 hover:text-white text-2xl transition-colors"><i class="fa-solid fa-xmark"></i></button>
+            <span class="inline-block px-3 py-1 rounded bg-zinc-800 text-zinc-300 text-[10px] font-bold tracking-widest mb-4 border border-zinc-700">CITY DRAMA MONOLOGUE</span>
+            <h3 class="text-2xl font-bold mb-3 text-white serif-title">[더 모던 서울] - 이서인 독백</h3>
+            <p class="text-sm text-zinc-300 leading-relaxed mb-6 font-light">
+                (찻잔을 내려놓으며 차갑고 단호한 딕션으로 말을 잇는다) <br><br>
+                "대표님이 말씀하시는 의리라는 것, 비즈니스 테이블에서도 교환 가치가 있는 자산인가요? 전 그렇게 배우지 않았습니다. 서류 위의 서명, 그리고 숫자로 입증되는 성과. 그것만이 유일한 정의입니다. 사적인 부채감 때문에 회사의 결정을 지연시키는 건, 단순한 배려가 아니라 자격 미달입니다."
+            </p>
+            <div class="flex justify-end gap-2">
+                <button onclick="closeModal('urban-modal')" class="px-5 py-2.5 bg-zinc-950 hover:bg-zinc-800 border border-zinc-800 rounded-xl text-xs font-bold transition-colors">닫기</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Thriller Modal -->
+    <div id="thriller-modal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-zinc-950/80 backdrop-blur-md p-4">
+        <div class="bg-zinc-900 rounded-3xl max-w-xl w-full p-8 border border-zinc-800 relative shadow-2xl animate-in fade-in zoom-in-95 duration-200">
+            <button onclick="closeModal('thriller-modal')" class="absolute top-5 right-5 text-zinc-500 hover:text-white text-2xl transition-colors"><i class="fa-solid fa-xmark"></i></button>
+            <span class="inline-block px-3 py-1 rounded bg-zinc-800 text-zinc-300 text-[10px] font-bold tracking-widest mb-4 border border-zinc-700">CRIME THRILLER MONOLOGUE</span>
+            <h3 class="text-2xl font-bold mb-3 text-white serif-title">[기만의 조각] - 이서인 독백</h3>
+            <p class="text-sm text-zinc-300 leading-relaxed mb-6 font-light">
+                (낮고 조용한 비틀어진 비웃음으로 숨죽인 미소를 보낸다) <br><br>
+                "설마 진짜로 내가 몰랐을 거라고 생각했어요? (피식 웃는다) 당신이 그 완벽하게 위장된 알리바이를 조작하는 바로 그 등 뒤에, 내가 늘 서 있었는데... 기회를 줬던 거예요. 자수할지, 아니면 더 깊은 수렁으로 떨어져서 내 손에 완전히 장난감처럼 길들여질지. 당신 눈엔 지금 이 상황이 도망칠 수 있는 구멍으로 보여요?"
+            </p>
+            <div class="flex justify-end gap-2">
+                <button onclick="closeModal('thriller-modal')" class="px-5 py-2.5 bg-zinc-950 hover:bg-zinc-800 border border-zinc-800 rounded-xl text-xs font-bold transition-colors">닫기</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dynamic Premium Toast Feedback Alert -->
+    <div id="toast" class="fixed bottom-6 right-6 z-[200] transform translate-y-10 opacity-0 pointer-events-none transition-all duration-300 bg-zinc-900 text-white border border-zinc-800 px-6 py-4 rounded-2xl shadow-2xl flex items-center gap-3 text-sm font-semibold">
+        <span id="toastIcon">✨</span>
+        <span id="toastMessage">소중한 기회가 전달되었습니다.</span>
+    </div>
+
+    <!-- Footer -->
+    <footer class="mt-auto py-12 bg-zinc-950 border-t border-zinc-900 text-center transition-theme">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-sm text-zinc-500 space-y-3 font-light">
+            <p class="serif-title text-base tracking-widest text-zinc-400">&copy; 2026 LEE SEO IN. All rights reserved.</p>
+            <p>Designed and programmed as a Premium Actor Showcase with <span class="text-zinc-500">❤️</span></p>
+        </div>
+    </footer>
+
+    <!-- Script Logic Implementation -->
+    <script>
+        // Mobile Navigation Switcher toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        mobileMenu.querySelectorAll('a').forEach(lnk => {
+            lnk.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // ----------------- Interactive Particles Canvas (Calm Gray style) -----------------
+        const canvas = document.getElementById('particleCanvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        
+        function resizeCanvas() {
+            canvas.width = canvas.parentElement.clientWidth;
+            canvas.height = canvas.parentElement.clientHeight;
+        }
+        window.addEventListener('resize', () => {
+            resizeCanvas();
+            initParticles();
+        });
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2 + 1;
+                this.speedX = Math.random() * 0.3 - 0.15;
+                this.speedY = Math.random() * 0.3 - 0.15;
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                if (this.x < 0 || this.x > canvas.width) this.speedX *= -1;
+                if (this.y < 0 || this.y > canvas.height) this.speedY *= -1;
+            }
+            draw() {
+                ctx.fillStyle = 'rgba(255, 255, 255, 0.15)'; // Silver-gray particles
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function initParticles() {
+            particles = [];
+            const count = Math.min(Math.floor(canvas.width / 22), 45);
+            for (let i = 0; i < count; i++) {
+                particles.push(new Particle());
+            }
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach((p, idx) => {
+                p.update();
+                p.draw();
+                for (let j = idx + 1; j < particles.length; j++) {
+                    const dist = Math.hypot(p.x - particles[j].x, p.y - particles[j].y);
+                    if (dist < 110) {
+                        ctx.strokeStyle = `rgba(255, 255, 255, ${0.08 - dist/1200})`;
+                        ctx.lineWidth = 0.5;
+                        ctx.beginPath();
+                        ctx.moveTo(p.x, p.y);
+                        ctx.lineTo(particles[j].x, particles[j].y);
+                        ctx.stroke();
+                    }
+                }
+            });
+            requestAnimationFrame(animateParticles);
+        }
+
+        window.onload = function() {
+            resizeCanvas();
+            initParticles();
+            animateParticles();
+            startTypingEffect();
+        };
+
+        // ----------------- Hero Section Typist -----------------
+        const typingElement = document.getElementById('typingEffect');
+        const phrases = ["다채로운 로맨스 히로인", "서늘한 매력의 소름 돋는 악역", "대표님의 믿음직한 선택", "배우 이서인"];
+        let phraseIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+
+        function startTypingEffect() {
+            const current = phrases[phraseIndex];
+            if (isDeleting) {
+                typingElement.textContent = current.substring(0, charIndex - 1);
+                charIndex--;
+            } else {
+                typingElement.textContent = current.substring(0, charIndex + 1);
+                charIndex++;
+            }
+
+            let typingSpeed = isDeleting ? 30 : 90;
+
+            if (!isDeleting && charIndex === current.length) {
+                typingSpeed = 1600; // Hold full word
+                isDeleting = true;
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                phraseIndex = (phraseIndex + 1) % phrases.length;
+                typingSpeed = 300;
+            }
+
+            setTimeout(startTypingEffect, typingSpeed);
+        }
+
+        // ----------------- Category Switcher for Acting Spectrum -----------------
+        function switchGenre(genreId) {
+            document.querySelectorAll('.genre-btn').forEach(btn => {
+                if (btn.getAttribute('data-target') === genreId) {
+                    btn.className = "genre-btn px-6 py-3 rounded-full font-bold text-xs tracking-wider transition-all bg-zinc-100 text-zinc-950 shadow-md";
+                } else {
+                    btn.className = "genre-btn px-6 py-3 rounded-full font-bold text-xs tracking-wider transition-all bg-zinc-950 border border-zinc-800 text-zinc-400 hover:bg-zinc-900";
+                }
+            });
+
+            document.querySelectorAll('.genre-content').forEach(content => {
+                if (content.id === `${genreId}-genre`) {
+                    content.classList.remove('hidden');
+                } else {
+                    content.classList.add('hidden');
+                }
+            });
+        }
+
+        // ----------------- Gallery Sorting -----------------
+        function filterGallery(val) {
+            document.querySelectorAll('.gallery-filter-btn').forEach(btn => {
+                if (btn.getAttribute('data-filter') === val) {
+                    btn.className = "gallery-filter-btn px-5 py-2 rounded-full text-xs font-bold tracking-wider transition-all bg-zinc-100 text-zinc-950";
+                } else {
+                    btn.className = "gallery-filter-btn px-5 py-2 rounded-full text-xs font-bold tracking-wider transition-all bg-zinc-900 border border-zinc-800 hover:bg-zinc-800 text-zinc-400";
+                }
+            });
+
+            document.querySelectorAll('.gallery-card').forEach(card => {
+                if (val === 'all' || card.getAttribute('data-category') === val) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // ----------------- Modal Overlays handler -----------------
+        function openModal(id) {
+            const modal = document.getElementById(id);
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(id) {
+            const modal = document.getElementById(id);
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        window.addEventListener('click', (e) => {
+            if (e.target.id.endsWith('-modal')) {
+                closeModal(e.target.id);
+            }
+        });
+
+        // ----------------- Premium Toast Notification Alert -----------------
+        function triggerToast(msg, isOk = true) {
+            const toast = document.getElementById('toast');
+            const toastIcon = document.getElementById('toastIcon');
+            const toastMessage = document.getElementById('toastMessage');
+
+            toastMessage.textContent = msg;
+            toastIcon.textContent = isOk ? "🎭" : "⚠️";
+
+            toast.classList.remove('opacity-0', 'translate-y-10', 'pointer-events-none');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-10', 'pointer-events-none');
+                toast.classList.remove('opacity-100', 'translate-y-0');
+            }, 3000);
+        }
+
+        // ----------------- Casting Slate Console Shell Engine -----------------
+        const terminalInput = document.getElementById('terminalInput');
+        const terminalBody = document.getElementById('terminalBody');
+        const ambientSpotlight = document.getElementById('ambientSpotlight');
+
+        terminalInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                const cmd = terminalInput.value.trim().toLowerCase();
+                if (cmd) {
+                    executeTerminalCommand(cmd);
+                }
+                terminalInput.value = '';
+            }
+        });
+
+        function executeTerminalCommand(cmd) {
+            // Append User Type log
+            const userLine = document.createElement('div');
+            userLine.className = 'flex gap-2 mt-2';
+            userLine.innerHTML = `<span class="text-zinc-400 font-bold">LSI_AUDITION %</span><span class="text-white">${cmd}</span>`;
+            terminalBody.appendChild(userLine);
+
+            const resLine = document.createElement('div');
+            resLine.className = 'text-zinc-300 mt-1';
+
+            // Ambient spot coloring based on command input to mock real stage spotlights (Calm Gray version)
+            switch (cmd) {
+                case 'help':
+                    resLine.innerHTML = `
+                        사용 가능한 배역 지휘 명령:<br>
+                        - <strong class="text-zinc-300">romance</strong> : 로맨틱/멜로 모드 활성화 (stage: light-gray)<br>
+                        - <strong class="text-zinc-300">villain</strong> : 사이코패스/안타고니스트 모드 활성화 (stage: dark-charcoal)<br>
+                        - <strong class="text-zinc-300">spec</strong> : 상세 피지컬 및 전공 데이터 일람<br>
+                        - <strong class="text-zinc-300">clear</strong> : 콘솔 화면 로그 초기화
+                    `;
+                    ambientSpotlight.className = "absolute inset-x-0 top-0 h-1 bg-zinc-500 transition-all duration-500";
+                    break;
+                case 'romance':
+                    resLine.innerHTML = `
+                        <span class="text-zinc-300 font-bold">[로맨스 모드 스포트라이트 가동]</span><br>
+                        "그냥... 내일 세상이 끝나도 오늘 직진하게 되는 거구나 하고..."<br>
+                        - 연출 노트: 미세한 눈물 고임, 떨리는 톤, 진심 어린 연기선.<br>
+                        - 평정: 어떤 청순 여배우 부럽지 않은 깊이 있는 멜로 호흡.
+                    `;
+                    ambientSpotlight.className = "absolute inset-x-0 top-0 h-1 bg-zinc-400 transition-all duration-500";
+                    triggerToast("STAGE SYSTEM: ROMANCE LIGHT ON");
+                    break;
+                case 'villain':
+                    resLine.innerHTML = `
+                        <span class="text-zinc-400 font-bold">[싸늘한 악역 모드 스포트라이트 가동]</span><br>
+                        "왜 억울해해? 네가 약해서 일어난 일인데... 안 그래?"<br>
+                        - 연출 노트: 웃음기를 가둔 서늘한 보이스, 완급 조절 극대화.<br>
+                        - 평정: 천사 같은 비주얼과 완벽히 대비되는 무결점 안타고니스트의 정수.
+                    `;
+                    ambientSpotlight.className = "absolute inset-x-0 top-0 h-1 bg-zinc-700 transition-all duration-500";
+                    triggerToast("STAGE SYSTEM: VILLAIN DARK LIGHT ON");
+                    break;
+                case 'spec':
+                    resLine.innerHTML = `
+                        <span class="text-zinc-300 font-bold">[이서인 배우 물리 및 연기 정합 스펙]</span><br>
+                        - 성명: 이서인 (Lee Seo In) / 성별: 여 / 23세 (2003년생)<br>
+                        - 신장: 166cm / 47kg<br>
+                        - 주전공: 현대무용, 연극영화 기본 호흡 트레이닝 완수<br>
+                        - 무기: 로맨스 첫사랑 마스크 + 살기 어린 미인 악역 눈빛 반전도 200% 완비
+                    `;
+                    ambientSpotlight.className = "absolute inset-x-0 top-0 h-1 bg-zinc-500 transition-all duration-500";
+                    break;
+                case 'clear':
+                    terminalBody.innerHTML = '';
+                    resLine.innerHTML = "오디션 쉘 화면이 정화되었습니다. 'help' 혹은 빠른 버튼을 눌러 다음 배역 오디션을 지시해 주세요.";
+                    ambientSpotlight.className = "absolute inset-x-0 top-0 h-1 bg-zinc-500 transition-all duration-500";
+                    break;
+                default:
+                    resLine.innerHTML = `<span class="text-zinc-500">⚠️ 에러: '${cmd}'는 준비되지 않은 모놀로그입니다. 'help'를 입력하거나 아래 단축 버튼을 선택하세요.</span>`;
+            }
+
+            terminalBody.appendChild(resLine);
+            terminalBody.scrollTop = terminalBody.scrollHeight;
+        }
+
+        // ----------------- Casting Form Handler Mocking -----------------
+        function handleCastingSubmit(e) {
+            e.preventDefault();
+            const name = document.getElementById('formName').value;
+            const email = document.getElementById('formEmail').value;
+            const subject = document.getElementById('formSubject').value;
+            const msg = document.getElementById('formMessage').value;
+
+            if (name && email && subject && msg) {
+                triggerToast(`${name} 대표님, 이서인 배우 캐스팅 미팅 제안이 완벽히 전송되었습니다!`);
+                document.getElementById('contactForm').reset();
+            } else {
+                triggerToast('오디션 세부 항목을 완벽히 기입해 주세요.', false);
+            }
+        }
+    </script>
+</body>
+</html>
